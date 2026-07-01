@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { streamChat, api } from "@/lib/api";
 import { Send, Sparkles, Loader2, MessageSquarePlus } from "lucide-react";
@@ -23,46 +23,50 @@ export default function AssistantPage() {
     api.sessions().then((d) => setSessions(d.sessions || [])).catch(() => {});
   }, []);
 
+  const sendRaw = useCallback(
+    async (text) => {
+      if (!text || !text.trim() || busy) return;
+      setMsgs((m) => [...m, { role: "user", content: text }, { role: "assistant", content: "" }]);
+      setBusy(true);
+      await streamChat({
+        sessionId: session,
+        message: text,
+        onSession: (id) => setSession(id),
+        onDelta: (d) => {
+          setMsgs((m) => {
+            const c = [...m];
+            c[c.length - 1] = { role: "assistant", content: (c[c.length - 1].content || "") + d };
+            return c;
+          });
+        },
+        onDone: () => setBusy(false),
+        onError: () => {
+          setBusy(false);
+          setMsgs((m) => {
+            const c = [...m];
+            c[c.length - 1] = { role: "assistant", content: "Error contacting the AI. Please try again." };
+            return c;
+          });
+        },
+      });
+    },
+    [busy, session]
+  );
+
+  const lastHandledQuery = useRef(null);
   useEffect(() => {
     const params = new URLSearchParams(loc.search);
     const q = params.get("q");
-    if (q) {
+    if (q && lastHandledQuery.current !== loc.search) {
+      lastHandledQuery.current = loc.search;
       setInput("");
       queueMicrotask(() => sendRaw(q));
     }
-    // eslint-disable-next-line
-  }, [loc.search]);
+  }, [loc.search, sendRaw]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [msgs]);
-
-  const sendRaw = async (text) => {
-    if (!text.trim() || busy) return;
-    setMsgs((m) => [...m, { role: "user", content: text }, { role: "assistant", content: "" }]);
-    setBusy(true);
-    await streamChat({
-      sessionId: session,
-      message: text,
-      onSession: (id) => setSession(id),
-      onDelta: (d) => {
-        setMsgs((m) => {
-          const c = [...m];
-          c[c.length - 1] = { role: "assistant", content: (c[c.length - 1].content || "") + d };
-          return c;
-        });
-      },
-      onDone: () => setBusy(false),
-      onError: () => {
-        setBusy(false);
-        setMsgs((m) => {
-          const c = [...m];
-          c[c.length - 1] = { role: "assistant", content: "Error contacting the AI. Please try again." };
-          return c;
-        });
-      },
-    });
-  };
 
   const send = async () => {
     const t = input.trim();

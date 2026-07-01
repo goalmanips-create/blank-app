@@ -58,8 +58,8 @@ export async function streamChat({ sessionId, message, onDelta, onSession, onDon
           else if (event === "done") onDone?.();
           else if (payload.delta) onDelta?.(payload.delta);
           else if (payload.error) onError?.(new Error(payload.error));
-        } catch {
-          /* ignore */
+        } catch (err) {
+          console.warn("streamChat: malformed SSE frame", err, dataLines);
         }
       }
     }

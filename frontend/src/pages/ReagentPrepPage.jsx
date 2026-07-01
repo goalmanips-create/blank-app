@@ -112,8 +112,8 @@ export default function ReagentPrepPage() {
             <div>
               <div className="text-sm font-semibold text-slate-900 mb-2">Components</div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {recipe.components.map((c, i) => (
-                  <div key={i} className="mv-formula flex items-center justify-between">
+                {recipe.components.map((c) => (
+                  <div key={c.name} className="mv-formula flex items-center justify-between">
                     <span>{c.name}</span>
                     <span className="font-semibold">{c.amount}</span>
                   </div>

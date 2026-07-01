@@ -14,8 +14,8 @@ export function BeginnerProvider({ children }) {
   useEffect(() => {
     try {
       window.localStorage.setItem(KEY, on ? "1" : "0");
-    } catch {
-      /* ignore */
+    } catch (err) {
+      console.warn("BeginnerProvider: could not persist beginner mode", err);
     }
   }, [on]);
 

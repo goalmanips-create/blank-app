@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
 import { Trash2, FlaskConical, NotebookPen, Sparkles, MessageSquare, FileText } from "lucide-react";
@@ -17,21 +17,17 @@ export default function NotebookPage() {
   const [active, setActive] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  const load = async () => {
+  const load = useCallback(async () => {
     setLoading(true);
     try {
       const d = await api.notebookList();
       setEntries(d.entries || []);
-      if (!active && d.entries?.length) setActive(d.entries[0]);
+      setActive((prev) => prev ?? (d.entries?.[0] ?? null));
     } catch {
       toast.error("Could not load notebook");
     } finally {
       setLoading(false);
     }
-  };
-
-  useEffect(() => {
-    load(); // eslint-disable-next-line
   }, []);
 
   const del = async (id) => {
@@ -40,6 +36,10 @@ export default function NotebookPage() {
     if (active?.id === id) setActive(null);
     load();
   };
+
+  useEffect(() => {
+    load();
+  }, [load]);
 
   return (
     <div className="mv-container py-10" data-testid="notebook-page">

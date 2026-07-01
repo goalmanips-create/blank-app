@@ -31,6 +31,15 @@ manual.
 - **Backend**: FastAPI + Motor (MongoDB) + reportlab (PDF).
 - **Frontend**: React 19 + React Router 7 + Tailwind + Shadcn UI + Sonner + Lucide.
 
+## v1.2 (Implemented — 2026-02) — Code quality pass
+- SSE parser (`lib/api.js`) now logs malformed frames instead of silently swallowing.
+- `BeginnerProvider` (`lib/beginner.jsx`) logs localStorage failures via `console.warn`.
+- `NotebookPage` load fn moved into `useCallback` and effect dep is honest.
+- `AssistantPage.sendRaw` moved into `useCallback([busy, session])`; the URL-`?q=`
+  prefill effect uses a `useRef` sentinel to guarantee one dispatch per query
+  (avoids re-fire when `busy` toggles).
+- Reagent-prep component list uses stable keys (`c.name`) instead of index.
+
 ## v1 (Implemented — 2026-02)
 - Homepage with hero, popular calculators, quick actions, principles.
 - Sticky glass header with universal search.
