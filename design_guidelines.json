@@ -1,0 +1,128 @@
+{
+  "theme": "light",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) mixed with Soft Utility (Apple/Notion Variant)",
+  "design_philosophy": "Clean scientific workspace combining Apple's premium clarity, Notion's organized structure, and Google's instant utility. Zero clutter. Generous white space. High-contrast data readability.",
+  "color_palette": {
+    "base": {
+      "background": "#FFFFFF",
+      "surface": "#F8FAFC",
+      "surface_hover": "#F1F5F9"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#64748B",
+      "tertiary": "#94A3B8"
+    },
+    "accents": {
+      "primary": "#007AFF",
+      "primary_hover": "#0056B3",
+      "success": "#34C759",
+      "warning": "#FF9500",
+      "danger": "#FF3B30",
+      "ai_magic": "#5E5CE6"
+    },
+    "borders": {
+      "light": "#F1F5F9",
+      "default": "#E2E8F0",
+      "focus": "#007AFF"
+    }
+  },
+  "typography": {
+    "font_families": {
+      "headings": "Manrope, sans-serif",
+      "body": "Inter, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scales": {
+      "h1": "text-4xl sm:text-5xl tracking-tight font-extrabold text-slate-900",
+      "h2": "text-2xl sm:text-3xl tracking-tight font-bold text-slate-900",
+      "h3": "text-xl sm:text-2xl tracking-tight font-semibold text-slate-800",
+      "body": "text-base leading-relaxed text-slate-600",
+      "small": "text-sm text-slate-500",
+      "mono_data": "text-sm font-mono tracking-tight text-slate-700"
+    },
+    "rules": [
+      "NEVER use Inter for headings.",
+      "Use tracking-tight for all headings above 24px.",
+      "Scientific formulas and calculations MUST use JetBrains Mono or a monospace font."
+    ]
+  },
+  "surfaces_and_materials": {
+    "crystal_glass": "Used for Sticky Header, Floating AI Nav. bg-white/70 backdrop-blur-xl border-b border-slate-200/50 shadow-sm",
+    "soft_card": "Used for Calculators, Notebook Entries. bg-white border border-slate-200 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.04)]",
+    "inputs": "bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all",
+    "ai_surface": "bg-gradient-to-br from-indigo-50/50 to-white border border-indigo-100 rounded-2xl"
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous Spacing (2-3x typical). Let the science breathe.",
+    "container_padding": "p-6 sm:p-8 md:p-12",
+    "gap_system": {
+      "tight": "gap-4",
+      "standard": "gap-8",
+      "loose": "gap-12 md:gap-16"
+    },
+    "grids": {
+      "control_room": "grid grid-cols-1 lg:grid-cols-12 gap-8 items-start",
+      "calculator_layout": "lg:col-span-8 (inputs & formula), lg:col-span-4 (live result & AI hints)"
+    }
+  },
+  "components": {
+    "universal_search": {
+      "style": "Large, central, Google-like but refined. bg-white border border-slate-200 rounded-full px-6 py-4 shadow-sm text-lg flex items-center gap-3",
+      "interaction": "Focus expands shadow to shadow-md and border to blue-500."
+    },
+    "floating_ai_chat": {
+      "button_style": "fixed bottom-6 right-6 h-14 w-14 rounded-full bg-slate-900 text-white shadow-lg flex items-center justify-center hover:scale-105 transition-transform z-50",
+      "panel_style": "fixed bottom-24 right-6 w-96 max-h-[600px] bg-white rounded-2xl shadow-2xl border border-slate-100 flex flex-col overflow-hidden z-50"
+    },
+    "calculators": {
+      "wrapper": "Grid layout. Left side: Form inputs. Right side: Sticky live results card.",
+      "inputs": "Shadcn UI base heavily customized. Rounded-xl, soft grey backgrounds, no harsh black borders.",
+      "step_by_step": "Notion-like toggles or clean ordered lists below the result for formulas and common mistakes."
+    },
+    "lab_notebook": {
+      "layout": "Sidebar navigation (Notion style) + wide rich text area.",
+      "sidebar": "w-64 border-r border-slate-200 bg-slate-50/50 hidden md:block",
+      "content": "Max-w-3xl mx-auto py-12 px-6"
+    }
+  },
+  "motion": {
+    "buttons": "hover:-translate-y-[1px] active:translate-y-0 transition-transform duration-200",
+    "modals_and_chat": "animate-in slide-in-from-bottom-4 fade-in duration-300",
+    "results_update": "Subtle flash or number counter animation when calculation result changes"
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "Thin stroke (1.5px), monochromatic, highly legible."
+  },
+  "media": {
+    "hero_abstract_science": {
+      "url": "https://images.unsplash.com/photo-1781708166347-898b7f09cd1b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwxfHxjbGVhbiUyMGxhYm9yYXRvcnklMjBhYnN0cmFjdHxlbnwwfHx8fDE3ODI5MjE3NTR8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Abstract blue background with scattered white cubes and clear tubes. Use with low opacity or gradient mask."
+    },
+    "featured_microscope": {
+      "url": "https://images.unsplash.com/photo-1526930382372-67bf22c0fce2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDR8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBsYWJvcmF0b3J5JTIwbWljcm9zY29wZXxlbnwwfHx8fDE3ODI5MjE3NTR8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Clean white and black microscope on white surface. Use for 'Featured Protocols' or 'About' sections."
+    },
+    "lab_environment_clean": {
+      "url": "https://images.unsplash.com/photo-1668511237401-4c71e8df5a17?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHw0fHxjbGVhbiUyMGxhYm9yYXRvcnklMjBhYnN0cmFjdHxlbnwwfHx8fDE3ODI5MjE3NTR8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Person in sterile lab environment. Use for 'Community' or 'Safety' sections."
+    }
+  },
+  "testing": {
+    "requirements": [
+      "All interactive elements MUST include data-testid attributes.",
+      "Use kebab-case and role-based naming, e.g., data-testid='calculate-molarity-button', data-testid='ai-chat-toggle', data-testid='universal-search-input'."
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Ensure you add 'Manrope' (headings) and 'Inter' (body), and 'JetBrains Mono' (data) from Google Fonts to your index.html.",
+    "Do NOT use raw HTML `<select>` or `<input type=\"date\">`. Use customized Shadcn UI components.",
+    "Apply 'crystal_glass' styling exactly as described for sticky headers to achieve the Apple look.",
+    "For the Universal Search, use a large centered input, not a tiny top-corner box. It should feel like Google.",
+    "Build a cardless, spacious layout. Do not wrap everything in heavy bordered boxes. Let white space separate sections.",
+    "Ensure the floating AI chat persists across views using a Layout component.",
+    "Calculators must instantly update results on input change (live result) without requiring a 'Submit' click, mimicking Apple's fast calculation experience.",
+    "Never use generic placeholder images. Only use the images provided in the 'media' object."
+  ]
+}
