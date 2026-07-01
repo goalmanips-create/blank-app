@@ -8,6 +8,7 @@ import AssistantPage from "@/pages/AssistantPage";
 import NotebookPage from "@/pages/NotebookPage";
 import ReagentPrepPage from "@/pages/ReagentPrepPage";
 import ReportPage from "@/pages/ReportPage";
+import LibraryPage from "@/pages/LibraryPage";
 import NotFoundPage from "@/pages/NotFoundPage";
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
             <Route path="/assistant" element={<AssistantPage />} />
             <Route path="/notebook" element={<NotebookPage />} />
             <Route path="/reagent-prep" element={<ReagentPrepPage />} />
+            <Route path="/library" element={<LibraryPage />} />
             <Route path="/report" element={<ReportPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>

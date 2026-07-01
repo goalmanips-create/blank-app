@@ -4,6 +4,7 @@ import { ResultCard } from "@/components/calculators/MolarityCalc";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { useNavigate } from "react-router-dom";
+import Term from "@/components/Term";
 
 const FACTORS = [
   { label: "dsDNA (50)", v: 50 },
@@ -84,8 +85,8 @@ export default function DNAProteinCalc() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <F label="A260" v={a260} on={setA260} testId="dnaprot-a260" />
-            <F label="A280" v={a280} on={setA280} testId="dnaprot-a280" />
+            <F label={<Term id="a260">A260</Term>} v={a260} on={setA260} testId="dnaprot-a260" />
+            <F label={<Term id="a280">A280</Term>} v={a280} on={setA280} testId="dnaprot-a280" />
             <F label="Dilution factor" v={dilution} on={setDilution} testId="dnaprot-dilution" />
             <F label="Path length (cm)" v={pathCm} on={setPathCm} testId="dnaprot-path" />
           </div>

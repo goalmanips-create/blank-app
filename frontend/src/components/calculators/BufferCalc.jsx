@@ -4,6 +4,7 @@ import { ResultCard } from "@/components/calculators/MolarityCalc";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { useNavigate } from "react-router-dom";
+import Term from "@/components/Term";
 
 /**
  * Henderson-Hasselbalch:
@@ -64,9 +65,9 @@ export default function BufferCalc() {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <div className="lg:col-span-7 space-y-4">
         <div className="mv-card p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <F label="Target pH" v={pH} on={setPH} testId="buffer-ph" />
-          <F label="pKa" v={pKa} on={setPKa} testId="buffer-pka" />
-          <F label="Total buffer concentration (mol/L)" v={total} on={setTotal} testId="buffer-total" />
+          <F label={<>Target <Term id="ph">pH</Term></>} v={pH} on={setPH} testId="buffer-ph" />
+          <F label={<Term id="pka">pKa</Term>} v={pKa} on={setPKa} testId="buffer-pka" />
+          <F label={<>Total <Term id="buffer">buffer</Term> concentration (mol/L)</>} v={total} on={setTotal} testId="buffer-total" />
           <F label="Volume (L)" v={volume} on={setVolume} testId="buffer-volume" />
         </div>
 

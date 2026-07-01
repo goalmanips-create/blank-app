@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import {
   FlaskConical, Beaker, TestTubeDiagonal, Dna, Sparkles,
-  ArrowRight, Zap, BookOpen, NotebookPen, FileText,
+  ArrowRight, Zap, BookOpen, NotebookPen, FileText, Library,
 } from "lucide-react";
 import { CALCULATORS } from "@/lib/calculators";
 
@@ -99,38 +99,49 @@ export default function HomePage() {
 
       {/* QUICK ACTIONS */}
       <section className="mv-container pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           <Link to="/reagent-prep" className="mv-ai-surface mv-card-hover p-6 flex flex-col gap-3" data-testid="qa-reagent">
             <div className="flex items-center gap-2 text-indigo-600 text-sm font-medium">
               <Zap className="w-4 h-4" /> Reagent Prep
             </div>
-            <h3 className="text-xl font-bold tracking-tight text-slate-900">
+            <h3 className="text-lg font-bold tracking-tight text-slate-900">
               “Prepare 500 mL of 1 M NaCl”
             </h3>
             <p className="text-sm text-slate-600">
-              Type in plain English — the AI writes the recipe, safety notes and label.
+              Type in plain English — the AI writes the recipe & label.
+            </p>
+          </Link>
+          <Link to="/library" className="mv-card mv-card-hover p-6 flex flex-col gap-3" data-testid="qa-library">
+            <div className="flex items-center gap-2 text-slate-700 text-sm font-medium">
+              <Library className="w-4 h-4" /> Library
+            </div>
+            <h3 className="text-lg font-bold tracking-tight text-slate-900">
+              Chemicals, buffers & media
+            </h3>
+            <p className="text-sm text-slate-600">
+              Curated reference of the reagents you&apos;ll actually use.
             </p>
           </Link>
           <Link to="/notebook" className="mv-card mv-card-hover p-6 flex flex-col gap-3" data-testid="qa-notebook">
             <div className="flex items-center gap-2 text-slate-700 text-sm font-medium">
               <NotebookPen className="w-4 h-4" /> Notebook
             </div>
-            <h3 className="text-xl font-bold tracking-tight text-slate-900">
+            <h3 className="text-lg font-bold tracking-tight text-slate-900">
               Your work, kept together.
             </h3>
             <p className="text-sm text-slate-600">
-              Save calculations, recipes and notes. Come back and continue any time.
+              Save calculations, recipes and notes.
             </p>
           </Link>
           <Link to="/report" className="mv-card mv-card-hover p-6 flex flex-col gap-3" data-testid="qa-report">
             <div className="flex items-center gap-2 text-slate-700 text-sm font-medium">
               <FileText className="w-4 h-4" /> Lab Reports
             </div>
-            <h3 className="text-xl font-bold tracking-tight text-slate-900">
+            <h3 className="text-lg font-bold tracking-tight text-slate-900">
               Draft & export as PDF.
             </h3>
             <p className="text-sm text-slate-600">
-              Turn observations into a clean report with one click.
+              Turn observations into a clean report.
             </p>
           </Link>
         </div>

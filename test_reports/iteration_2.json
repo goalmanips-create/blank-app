@@ -1,0 +1,27 @@
+{
+  "summary": "Iteration 2 frontend verification: Library page (Chemicals/Buffers/Media tabs), search filtering, Beginner Mode toggle + persistence, Term popovers on Buffer/DNA-Protein/Molarity calculators, universal search library integration, and homepage qa-library card all functional.",
+  "tested_scope": ["frontend", "integration"],
+  "passed": [
+    "GET /library renders with library-page testid",
+    "Chemicals tab default shows table with NaCl, Tris, EDTA (20 rows total)",
+    "Buffers tab shows PBS 1x and TAE 1x cards in library-buffers-grid",
+    "Media tab shows LB, SOC, DMEM in library-media-grid",
+    "library-search filters chemicals: 'nacl' -> 20 to 1 row",
+    "library-search filters buffers: 'tae' shows TAE, hides PBS",
+    "Header beginner-mode-toggle switches label 'on' <-> 'off' and writes molvix.beginnerMode='0'/'1' to localStorage",
+    "Beginner mode persists across page reload",
+    "With Beginner ON: /calculator/buffer renders term-ph, term-pka, term-buffer; clicking term-ph opens term-content-ph popover with definition text",
+    "With Beginner OFF: term-ph testid absent (plain label rendered)",
+    "/calculator/dna-protein renders term-a260 and term-a280",
+    "/calculator/molarity renders term-molarity, term-mw, term-moles inside worked example",
+    "Universal search input matches 'nacl' and 'hepes' as chemical library items",
+    "Homepage qa-library card exists and navigates to /library",
+    "Header shows Library nav link"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "n/a (not tested this iteration)", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "notes": "localStorage key 'molvix.beginnerMode' stores '1'/'0' (not 'true'/'false'). Initial test attempt using 'true' briefly failed the term-* checks; retest with '1' confirmed all terms render correctly."
+}

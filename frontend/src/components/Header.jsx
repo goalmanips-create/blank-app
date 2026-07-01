@@ -1,15 +1,37 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { Search, NotebookPen, Sparkles, FlaskConical } from "lucide-react";
+import { Search, NotebookPen, Sparkles, FlaskConical, GraduationCap } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
+import { CHEMICALS, BUFFERS, MEDIA } from "@/lib/library";
+import { useBeginner } from "@/lib/beginner";
 
 const nav = [
   { to: "/", label: "Home" },
   { to: "/assistant", label: "AI Assistant" },
   { to: "/reagent-prep", label: "Reagent Prep" },
+  { to: "/library", label: "Library" },
   { to: "/notebook", label: "Notebook" },
   { to: "/report", label: "Reports" },
 ];
+
+function searchLibrary(q) {
+  const s = q.trim().toLowerCase();
+  if (s.length < 2) return [];
+  const out = [];
+  for (const c of CHEMICALS) {
+    if (`${c.name} ${c.formula} ${c.cas}`.toLowerCase().includes(s))
+      out.push({ kind: "chemical", slug: c.name, name: c.name, purpose: `${c.formula} · ${c.use}` });
+  }
+  for (const b of BUFFERS) {
+    if (`${b.name} ${b.recipe}`.toLowerCase().includes(s))
+      out.push({ kind: "buffer", slug: b.name, name: b.name, purpose: b.recipe });
+  }
+  for (const m of MEDIA) {
+    if (`${m.name} ${m.type} ${m.components}`.toLowerCase().includes(s))
+      out.push({ kind: "medium", slug: m.name, name: m.name, purpose: `${m.type} · ${m.use}` });
+  }
+  return out.slice(0, 6);
+}
 
 export default function Header() {
   const [q, setQ] = useState("");
@@ -17,6 +39,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   const navigate = useNavigate();
+  const { on: beginnerOn, toggle: toggleBeginner } = useBeginner();
 
   useEffect(() => {
     const t = setTimeout(async () => {
@@ -26,9 +49,11 @@ export default function Header() {
       }
       try {
         const data = await api.search(q);
-        setResults(data.results || []);
+        const backend = data.results || [];
+        const local = searchLibrary(q);
+        setResults([...backend, ...local]);
       } catch {
-        setResults([]);
+        setResults(searchLibrary(q));
       }
     }, 180);
     return () => clearTimeout(t);
@@ -48,6 +73,8 @@ export default function Header() {
     setQ("");
     if (r.kind === "calculator") navigate(`/calculator/${r.slug}`);
     else if (r.kind === "notebook") navigate(`/notebook`);
+    else if (r.kind === "chemical" || r.kind === "buffer" || r.kind === "medium")
+      navigate(`/library`);
     else navigate(`/assistant?q=${encodeURIComponent(r.name)}`);
   };
 
@@ -130,6 +157,19 @@ export default function Header() {
               {n.label}
             </NavLink>
           ))}
+          <button
+            onClick={toggleBeginner}
+            data-testid="beginner-mode-toggle"
+            title={beginnerOn ? "Beginner mode is ON — click to turn off" : "Beginner mode is OFF — click to turn on"}
+            className={`ml-2 flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
+              beginnerOn
+                ? "bg-indigo-50 text-indigo-600 border border-indigo-100"
+                : "text-slate-500 hover:text-slate-900 hover:bg-slate-50 border border-transparent"
+            }`}
+          >
+            <GraduationCap className="w-3.5 h-3.5" />
+            {beginnerOn ? "Beginner: on" : "Beginner: off"}
+          </button>
         </nav>
       </div>
     </header>

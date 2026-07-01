@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Save, MessageSquarePlus } from "lucide-react";
 import { api } from "@/lib/api";
 import { useNavigate } from "react-router-dom";
+import Term from "@/components/Term";
 
 /**
  * Molarity: M = n / V. n = mass / MW.
@@ -109,7 +110,8 @@ export default function MolarityCalc() {
           <div className="mt-6">
             <div className="text-sm font-semibold text-slate-900 mb-2">Worked example</div>
             <p className="text-sm text-slate-600">
-              Prepare 500 mL of 1 M NaCl (MW = 58.44 g/mol): mass = 1 × 0.5 × 58.44 =
+              Prepare 500 mL of 1 <Term id="molarity">M</Term> NaCl (<Term id="mw">MW</Term> = 58.44 g/mol):
+              <Term id="moles"> moles</Term> = 1 × 0.5 = 0.5 mol; mass = 0.5 × 58.44 =
               <span className="mono"> 29.22 g</span>. Dissolve in ~450 mL water, then top up to 500 mL.
             </p>
           </div>
