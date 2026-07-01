@@ -2,114 +2,194 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-    margin: 0;
-    font-family:
-        -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-        "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-        sans-serif;
+/* Molvix AI – Clean scientific / Apple-Notion minimal */
+
+:root {
+  --font-heading: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --molvix-bg: #ffffff;
+  --molvix-surface: #f8fafc;
+  --molvix-surface-hover: #f1f5f9;
+  --molvix-text: #0f172a;
+  --molvix-text-secondary: #64748b;
+  --molvix-text-tertiary: #94a3b8;
+  --molvix-blue: #007aff;
+  --molvix-blue-hover: #0056b3;
+  --molvix-ai: #5e5ce6;
+  --molvix-success: #34c759;
+  --molvix-warning: #ff9500;
+  --molvix-danger: #ff3b30;
+  --molvix-border: #e2e8f0;
+  --molvix-border-light: #f1f5f9;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 211 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 211 100% 50%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body {
+    font-family: var(--font-body);
+    background: var(--molvix-bg);
+    color: var(--molvix-text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+  code,
+  pre,
+  .mono {
+    font-family: var(--font-mono);
+  }
+  ::selection {
+    background: rgba(0, 122, 255, 0.18);
+    color: var(--molvix-text);
+  }
 }
 
-code {
-    font-family:
-        source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+@layer components {
+  .mv-container {
+    @apply mx-auto w-full max-w-6xl px-6 sm:px-8;
+  }
+  .mv-glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+  }
+  .mv-card {
+    @apply rounded-2xl border border-slate-200 bg-white;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .mv-card-hover {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .mv-card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    border-color: #cbd5e1;
+  }
+  .mv-input {
+    @apply w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 placeholder-slate-400 outline-none;
+    transition: all 0.15s ease;
+  }
+  .mv-input:focus {
+    border-color: var(--molvix-blue);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.14);
+  }
+  .mv-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-medium text-white;
+    transition:
+      transform 0.15s ease,
+      background 0.15s ease;
+  }
+  .mv-btn-primary:hover {
+    background: #1e293b;
+    transform: translateY(-1px);
+  }
+  .mv-btn-primary:active {
+    transform: translateY(0);
+  }
+  .mv-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700;
+    transition: all 0.15s ease;
+  }
+  .mv-btn-ghost:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+  .mv-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600;
+  }
+  .mv-formula {
+    font-family: var(--font-mono);
+    @apply rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800;
+  }
+  .mv-ai-surface {
+    background: linear-gradient(
+      135deg,
+      rgba(94, 92, 230, 0.06) 0%,
+      rgba(255, 255, 255, 1) 60%
+    );
+    @apply rounded-2xl border border-indigo-100;
+  }
 }
 
-@layer base {
-    :root {
-        --background: 0 0% 100%;
-        --foreground: 0 0% 3.9%;
-        --card: 0 0% 100%;
-        --card-foreground: 0 0% 3.9%;
-        --popover: 0 0% 100%;
-        --popover-foreground: 0 0% 3.9%;
-        --primary: 0 0% 9%;
-        --primary-foreground: 0 0% 98%;
-        --secondary: 0 0% 96.1%;
-        --secondary-foreground: 0 0% 9%;
-        --muted: 0 0% 96.1%;
-        --muted-foreground: 0 0% 45.1%;
-        --accent: 0 0% 96.1%;
-        --accent-foreground: 0 0% 9%;
-        --destructive: 0 84.2% 60.2%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 89.8%;
-        --input: 0 0% 89.8%;
-        --ring: 0 0% 3.9%;
-        --chart-1: 12 76% 61%;
-        --chart-2: 173 58% 39%;
-        --chart-3: 197 37% 24%;
-        --chart-4: 43 74% 66%;
-        --chart-5: 27 87% 67%;
-        --radius: 0.5rem;
-    }
-    .dark {
-        --background: 0 0% 3.9%;
-        --foreground: 0 0% 98%;
-        --card: 0 0% 3.9%;
-        --card-foreground: 0 0% 98%;
-        --popover: 0 0% 3.9%;
-        --popover-foreground: 0 0% 98%;
-        --primary: 0 0% 98%;
-        --primary-foreground: 0 0% 9%;
-        --secondary: 0 0% 14.9%;
-        --secondary-foreground: 0 0% 98%;
-        --muted: 0 0% 14.9%;
-        --muted-foreground: 0 0% 63.9%;
-        --accent: 0 0% 14.9%;
-        --accent-foreground: 0 0% 98%;
-        --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 14.9%;
-        --input: 0 0% 14.9%;
-        --ring: 0 0% 83.1%;
-        --chart-1: 220 70% 50%;
-        --chart-2: 160 60% 45%;
-        --chart-3: 30 80% 55%;
-        --chart-4: 280 65% 60%;
-        --chart-5: 340 75% 55%;
-    }
+/* Number result flash */
+@keyframes mv-flash {
+  0% {
+    background-color: rgba(0, 122, 255, 0.12);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.mv-flash {
+  animation: mv-flash 0.6s ease-out;
 }
 
-@layer base {
-    * {
-        @apply border-border;
-    }
-    body {
-        @apply bg-background text-foreground;
-    }
+/* Streaming caret for AI messages */
+.mv-caret::after {
+  content: "▍";
+  display: inline-block;
+  margin-left: 2px;
+  animation: mv-blink 1s steps(2) infinite;
+  color: #5e5ce6;
+}
+@keyframes mv-blink {
+  50% {
+    opacity: 0;
+  }
 }
 
-@layer base {
-    [data-debug-wrapper="true"] {
-        display: contents !important;
-    }
-
-    [data-debug-wrapper="true"] > * {
-        margin-left: inherit;
-        margin-right: inherit;
-        margin-top: inherit;
-        margin-bottom: inherit;
-        padding-left: inherit;
-        padding-right: inherit;
-        padding-top: inherit;
-        padding-bottom: inherit;
-        column-gap: inherit;
-        row-gap: inherit;
-        gap: inherit;
-        border-left-width: inherit;
-        border-right-width: inherit;
-        border-top-width: inherit;
-        border-bottom-width: inherit;
-        border-left-style: inherit;
-        border-right-style: inherit;
-        border-top-style: inherit;
-        border-bottom-style: inherit;
-        border-left-color: inherit;
-        border-right-color: inherit;
-        border-top-color: inherit;
-        border-bottom-color: inherit;
-    }
+/* Layout-friendly scrollbars */
+.mv-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.mv-scroll::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 8px;
+}
+.mv-scroll::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
 }
