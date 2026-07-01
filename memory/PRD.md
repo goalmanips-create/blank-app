@@ -42,6 +42,16 @@ manual.
 - PDF Report builder (also saved to notebook).
 - All backend endpoints under `/api`, streaming with `X-Accel-Buffering: no`.
 
+## v1.1 (Implemented — 2026-02)
+- **Beginner Mode ⓘ tooltips**: `<Term>` component wraps scientific terms with a
+  Popover that shows definition / formula / example / related calculator links.
+  Global toggle in header persists to `localStorage` (`molvix.beginnerMode`).
+  Glossary at `lib/glossary.js`. Applied to Buffer, DNA/Protein and Molarity calcs.
+- **Library page** (`/library`) with Chemicals / Buffers / Media tabs. 20 chemicals,
+  8 buffers, 8 media. Client-side search. Also integrated with universal search in
+  header (chemical/buffer/medium result kinds).
+- Homepage gained a 4th quick-action card linking to the Library.
+
 ## Prioritized Backlog
 ### P0 (next up)
 - Add "Ask Molvix AI" contextual side-panel embedded in every calculator (prefilled
